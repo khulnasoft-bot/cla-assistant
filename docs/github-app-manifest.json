@@ -1,0 +1,26 @@
+{
+  "name": "KhulnaSoft CLA Assistant",
+  "url": "https://github.com/khulnasoft-bot/cla-assistant",
+  "hook_attributes": {
+    "url": "https://YOUR_HOST/github/webhooks",
+    "active": true
+  },
+  "redirect_url": "https://YOUR_HOST/auth/github/callback",
+  "callback_urls": [
+    "https://YOUR_HOST/auth/github/callback",
+    "https://YOUR_HOST/auth/github/app-callback"
+  ],
+  "setup_url": "https://YOUR_HOST/",
+  "public": true,
+  "default_permissions": {
+    "contents": "read",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "write"
+  },
+  "default_events": [
+    "merge_group",
+    "pull_request"
+  ]
+}
