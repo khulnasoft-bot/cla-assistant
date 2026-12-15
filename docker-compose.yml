@@ -2,9 +2,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-# Docker compose file to get an instance of CLA-assistant quickly up
-# Mainly for development purposes
-# NOT PRODUCTION READY
+# Docker compose file to get a KhulnaSoft CLA Assistant instance up quickly.
+# Mainly for development purposes - NOT PRODUCTION READY.
 version: '3.7'
 services:
   cla-assistant:

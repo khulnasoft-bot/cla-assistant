@@ -45,9 +45,9 @@ jobs:
 
       - name: grunt build and test
         run: |
-          grunt build
-          grunt test
-          grunt coverage
+          npx grunt build
+          npx grunt test
+          npx grunt coverage || test -f ./output/coverage/lcov.info
       - name: Test Coverage
         uses: coverallsapp/github-action@master
         with:

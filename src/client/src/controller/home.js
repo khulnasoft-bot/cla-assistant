@@ -50,7 +50,10 @@ module.controller('HomeCtrl', ['$rootScope', '$scope', '$RPCService', '$RAW', '$
         $scope.users = [];
         $scope.user = {};
         $scope.isLoading = false;
-        $scope.showActivity = $location.host().indexOf('cla-assistant.io') > -1;
+        var host = $location.host();
+        $scope.showActivity = host === 'cla-assistant.io' || host.endsWith('.cla-assistant.io')
+            || host === 'khulnasoft.com' || host.endsWith('.khulnasoft.com')
+            || host === 'khulnasoft.io' || host.endsWith('.khulnasoft.io');
         $scope.numMigrateRepos = 0;
         $scope.numMigrateOrgs = 0;
 
