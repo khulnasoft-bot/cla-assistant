@@ -1,22 +1,23 @@
 {
     "name": "cla-assistant",
-    "author": "https://github.com/cla-assistant",
+    "author": "KhulnaSoft (fork of https://github.com/cla-assistant/cla-assistant)",
     "version": "1.8.3",
-    "homepage": "https://cla-assistant.io",
-    "description": "Contributor license agreement",
+    "homepage": "https://github.com/khulnasoft/cla-assistant",
+    "description": "KhulnaSoft CLA Assistant - Contributor License Agreement management for GitHub organizations",
     "keywords": [
         "license",
         "contributor",
         "agreement",
         "github",
-        "cla"
+        "cla",
+        "khulnasoft"
     ],
     "license": "Apache-2.0",
     "repository": {
         "type": "git",
-        "url": "https://github.com/cla-assistant/cla-assistant"
+        "url": "https://github.com/khulnasoft/cla-assistant"
     },
-    "bugs": "https://github.com/cla-assistant/cla-assistant/issues",
+    "bugs": "https://github.com/khulnasoft/cla-assistant/issues",
     "contributors": [],
     "dependencies": {
         "@google-cloud/trace-agent": "^5.1.5",
