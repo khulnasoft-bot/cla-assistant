@@ -4,13 +4,13 @@ SPDX-FileCopyrightText: 2022 SAP SE or an SAP affiliate company and CLA-assistan
 SPDX-License-Identifier: Apache-2.0
 -->
 
-[![CLA assistant](https://cla-assistant.io/readme/badge/cla-assistant/cla-assistant)](https://cla-assistant.io/cla-assistant/cla-assistant)
-[![Coverage Status](https://img.shields.io/coveralls/cla-assistant/cla-assistant.svg)](https://coveralls.io/r/cla-assistant/cla-assistant)
-[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/1583/badge)](https://bestpractices.coreinfrastructure.org/projects/1583)
-[![CI/CDPipeline](https://github.com/cla-assistant/cla-assistant/actions/workflows/build.yml/badge.svg)](https://github.com/cla-assistant/cla-assistant/actions/workflows/build.yml)
-[![REUSE status](https://api.reuse.software/badge/github.com/cla-assistant/cla-assistant)](https://api.reuse.software/info/github.com/cla-assistant/cla-assistant)
+[![CI/CDPipeline](https://github.com/khulnasoft/cla-assistant/actions/workflows/build.yml/badge.svg)](https://github.com/khulnasoft/cla-assistant/actions/workflows/build.yml)
+[![REUSE status](https://api.reuse.software/badge/github.com/khulnasoft/cla-assistant)](https://api.reuse.software/info/github.com/khulnasoft/cla-assistant)
+[![Upstream](https://img.shields.io/badge/upstream-cla--assistant%2Fcla--assistant-blue)](https://github.com/cla-assistant/cla-assistant)
 
 # Contributor License Agreement (CLA) assistant
+
+> **KhulnaSoft fork**: this repository is KhulnaSoft's self-hosted CLA Assistant instance, based on the upstream [cla-assistant/cla-assistant](https://github.com/cla-assistant/cla-assistant) project (Apache-2.0). It is configured for the **KhulnaSoft** GitHub organization.
 
 Streamline your workflow and let CLA assistant handle the legal side of contributions to a repository for you. CLA assistant enables contributors to sign CLAs from within a pull request.
 
@@ -22,19 +22,22 @@ To get started, simply store your CLA as a GitHub Gist file then link it with th
 - Updates the status of a pull request when the contributor agrees to the CLA
 - Automatically asks users to re-sign the CLA for each new pull request in the event the associated Gist & CLA has changed
 
-Repository owners can review a list of users who signed the CLA for each version of it. To get started, visit [cla-assistant.io](https://cla-assistant.io).
+Repository owners can review a list of users who signed the CLA for each version of it.
+
+For the upstream hosted offering, visit [cla-assistant.io](https://cla-assistant.io). For the KhulnaSoft instance, use your organization's deployed URL.
 
 We also developed a [lite version](https://github.com/cla-assistant/github-action) of CLA Assistant using GitHub Actions which is in Alpha. You can checkout it out [here](https://github.com/cla-assistant/github-action).
 
-## Try
+## Try (upstream hosted offering)
 
-CLA assistant is provided by [SAP](https://sap.com) as a free hosted offering under [cla-assistant.io](https://cla-assistant.io).
-Please open a GitHub issue if you have feedback.
+The upstream CLA assistant is provided by [SAP](https://sap.com) as a free hosted offering under [cla-assistant.io](https://cla-assistant.io).
+
+For the KhulnaSoft organization, use the KhulnaSoft-hosted instance (URL configured by your deployment). If you run into issues with this fork, open an issue in [khulnasoft/cla-assistant](https://github.com/khulnasoft/cla-assistant/issues).
 
 ### Recommended: Install the GitHub App
-We strongly recommend installing the CLA assistant [GitHub App](https://github.com/apps/cla-assistant) on your organization if you use https://cla-assistant.io. Unlike user-scoped OAuth access tokens, the GitHub App uses its own organization-specific rate limits, which greatly reduces the chance of hitting GitHub API rate limits that can prevent CLA status checks or comments from being created. After installing the App, you can safely revoke any OAuth App credentials you previously authorized.
+We strongly recommend installing the CLA assistant [GitHub App](https://github.com/apps/cla-assistant) (or your KhulnaSoft-registered GitHub App) on your organization. Unlike user-scoped OAuth access tokens, the GitHub App uses its own organization-specific rate limits, which greatly reduces the chance of hitting GitHub API rate limits that can prevent CLA status checks or comments from being created. After installing the App, you can safely revoke any OAuth App credentials you previously authorized.
 
-> **Note:** In the long term, we plan to deprecate user-scoped OAuth access tokens in favor of the GitHub App, so migrating now is recommended.
+> **Note:** In the long term, the upstream project plans to deprecate user-scoped OAuth access tokens in favor of the GitHub App, so migrating now is recommended.
 
 ## Request more information from the CLA signer
 
@@ -104,22 +107,37 @@ We're no lawyers, but we can suggest using https://contributoragreements.org/ fo
 
 #### Who can I contact for help?
 
-In case of problems or any further questions, please check our [general trouble shooting issue](https://github.com/cla-assistant/cla-assistant/issues/567) or [open an issue](https://github.com/cla-assistant/cla-assistant/issues/new). We always appreciate helpful tips and support for the project.
+For this KhulnaSoft fork, please [open an issue](https://github.com/khulnasoft/cla-assistant/issues/new). For upstream CLA Assistant issues, see the [upstream project](https://github.com/cla-assistant/cla-assistant/issues).
 
 #### How can I contribute?
 
-You want to contribute to CLA Assistant? Welcome! Please read [here](https://github.com/cla-assistant/cla-assistant/blob/main/CONTRIBUTING.md).
+You want to contribute to CLA Assistant? Welcome! Please read [here](https://github.com/khulnasoft/cla-assistant/blob/main/CONTRIBUTING.md).
 
 #### Can I allow bot user contributions?
 
 Since there's no way for bot users (such as Dependabot or Greenkeeper) to sign a CLA, you may want to allow their contributions without it. You can do so by importing their names (in this case `dependabot[bot]` and `greenkeeper[bot]`) in the CLA assistant dashboard.
+
+## KhulnaSoft org configuration
+
+This fork is intended to run as the CLA assistant for the **KhulnaSoft** GitHub organization.
+
+1. **Create the CLA Gist**: create a GitHub Gist containing the KhulnaSoft Individual CLA text. (Optionally add a `metadata` file for custom signer fields; see "Request more information from the CLA signer" above.)
+2. **Update the default CLA pointer**: edit [`cla-assistant.json`](./cla-assistant.json) and replace `REPLACE_WITH_YOUR_CLA_GIST_ID` with the real Gist ID.
+3. **Create a GitHub App** in the KhulnaSoft org (recommended) with repository permissions for Pull Requests, Checks, Commit statuses, Contents (read), and Webhooks. Set the callback URL to `<PROTOCOL>://<HOST>/auth/github/callback`.
+4. **Configure environment**: copy `.env.example` to `.env` and fill in the GitHub App/OAuth credentials, `MONGODB`, `HOST`, and `PROTOCOL`.
+5. **Deploy**: run with Docker (`docker compose up --build`) or Node (`npm run build && npm start`).
+6. **Link repos/org in the UI**: sign in as a KhulnaSoft org admin, click "Configure CLA", select the `khulnasoft` org (or specific repos), and pick the CLA Gist.
+
+### Terms of Service & Privacy Policy
+
+The KhulnaSoft instance's terms of service and privacy policy should be published by the KhulnaSoft organization. Update the footer link in `src/client/assets/home.html` and `src/client/assets/login.html` to point to the official policy URL before production deployment.
 
 ## Setup your own instance of CLA assistant
 
 Clone this repository, change into the cloned directory and install dependencies.
 
 ```sh
-git clone https://github.com/cla-assistant/cla-assistant
+git clone https://github.com/khulnasoft/cla-assistant
 cd ./cla-assistant
 npm install
 ```
